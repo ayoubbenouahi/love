@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu m'aimes ? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc0d9 0%, #e6c7f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .emoji {
+            font-size: 120px;
+            margin-bottom: 30px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .emoji.sad {
+            animation: sad-animation 0.3s ease;
+        }
+
+        .emoji.happy {
+            animation: jump 0.6s ease;
+        }
+
+        @keyframes sad-animation {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #c2185b;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            color: #d81b8e;
+            margin-bottom: 40px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            font-size: 1.1rem;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ff5252, #ff1744);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 23, 68, 0.3);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            color: #c2185b;
+            margin-top: 20px;
+            min-height: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #ff1744;
+            font-size: 2rem;
+            animation: float 3s ease-in forwards;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) rotate(360deg);
+            }
+        }
+
+        .success-container {
+            display: none;
+        }
+
+        .success-container.show {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .emoji {
+                font-size: 100px;
+            }
+
+            button {
+                font-size: 1rem;
+                padding: 15px 30px;
+            }
+
+            .buttons-container {
+                gap: 15px;
+            }
+        }
+
+        /* Light effect */
+        .glow {
+            animation: glow 1s ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(255, 23, 68, 0.3);
+            }
+        }
+
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .bubble-animation {
+            animation: bubble-rise 2s ease-in forwards;
+        }
+
+        @keyframes bubble-rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-200px) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji" id="emoji">🥺</div>
+        <h1>Tu m'aimes ?</h1>
+        <div class="question" id="question">Est-ce que tu m'aimes ? ❤️</div>
+
+        <div class="buttons-container">
+            <button class="btn-yes" id="btnYes">💚 Oui</button>
+            <button class="btn-no" id="btnNo">❌ Non</button>
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const emoji = document.getElementById('emoji');
+        const message = document.getElementById('message');
+        const container = document.querySelector('.container');
+        const question = document.getElementById('question');
+
+        let yesSize = 18;
+        let noSize = 18;
+        let clickCount = 0;
+
+        // Événement du bouton "Non"
+        btnNo.addEventListener('click', function() {
+            clickCount++;
+
+            // Augmenter le bouton Oui
+            yesSize += 10;
+            btnYes.style.padding = (18 + (yesSize - 18)) + 'px ' + (40 + (yesSize - 18) * 1.5) + 'px';
+            btnYes.style.fontSize = (1.1 + (yesSize - 18) * 0.05) + 'rem';
+
+            // Diminuer le bouton Non
+            noSize = Math.max(8, noSize - 8);
+            btnNo.style.padding = (18 * (noSize / 18)) + 'px ' + (40 * (noSize / 18)) + 'px';
+            btnNo.style.fontSize = (1.1 * (noSize / 18)) + 'rem';
+            btnNo.style.opacity = Math.max(0.3, 1 - (clickCount * 0.15));
+
+            // Changer l'emoji
+            emoji.textContent = clickCount % 2 === 0 ? '😡' : '😢';
+            emoji.classList.add('sad');
+            setTimeout(() => emoji.classList.remove('sad'), 300);
+
+            // Message
+            message.textContent = 'Pourquoi tu dis non ? 😭';
+
+            btnNo.classList.add('glow');
+            setTimeout(() => btnNo.classList.remove('glow'), 1000);
+
+            // Ajouter des bulles
+            for (let i = 0; i < 3; i++) {
+                createBubble();
+            }
+        });
+
+        // Événement du bouton "Oui"
+        btnYes.addEventListener('click', function() {
+            // Désactiver les boutons
+            btnYes.disabled = true;
+            btnNo.disabled = true;
+
+            // Changer l'emoji
+            emoji.textContent = '😍';
+            emoji.classList.add('happy');
+
+            // Message
+            message.textContent = 'Je savais que tu m\'aimes ! ❤️';
+
+            // Question cachée
+            question.style.display = 'none';
+
+            // Confettis et cœurs
+            createConfetti();
+            createHearts();
+
+            // Animation de la boîte
+            container.style.animation = 'none';
+            setTimeout(() => {
+                container.style.animation = 'glow 1s ease-in-out infinite';
+            }, 10);
+        });
+
+        // Créer des confettis
+        function createConfetti() {
+            const colors = ['#ff1744', '#ff5252', '#ff8a80', '#ffc0d9', '#e6c7f0', '#b39ddb'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-20px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '0' : '50%';
+                confetti.style.animation = `fall ${2 + Math.random() * 1}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Animation de chute des confettis
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(${window.innerHeight + 100}px) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Créer des cœurs flottants
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '❤️';
+                    heart.className = 'heart';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = window.innerHeight / 2 + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Créer des bulles
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble bubble-animation';
+            const size = 10 + Math.random() * 20;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.background = `rgba(${Math.random() * 200 + 55}, ${Math.random() * 150 + 100}, ${Math.random() * 200 + 55}, 0.6)`;
+            bubble.style.left = Math.random() * window.innerWidth + 'px';
+            bubble.style.top = Math.random() * window.innerHeight + 'px';
+            document.body.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
